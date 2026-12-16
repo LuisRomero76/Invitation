@@ -66,16 +66,19 @@ function redExtra(ancho, alto) {
 }
 
 /* Encaje responsivo: horizontal = cubrir; vertical = foto ampliada y anclada abajo.
-   En celulares, al hacer scroll aparece y desaparece la barra del navegador y cambia
-   el alto de la ventana: eso NO debe mover la foto, así que solo se recalcula
-   cuando cambia el ancho (girar el teléfono) o en computadoras. */
+   En celulares la barra del navegador aparece y desaparece al hacer scroll. Si el
+   fondo ocupara "de arriba a abajo", el teléfono lo movería con la barra y recién al
+   soltar el dedo lo volvería a estirar (el salto que se veía). Por eso el fondo mide
+   siempre el alto MÁXIMO de la pantalla (100lvh) y está pegado solo al borde inferior:
+   el navegador lo mantiene abajo mientras la barra se mueve y nunca cambia de tamaño. */
+const raiz = ref(null);
 const escenario = ref({ w: IW, h: IH, x: 0 });
 const vertical = ref(false);
 const ancho = ref(false);
 let ultimoW = 0;
 const tactil = window.matchMedia("(pointer: coarse)").matches;
 function medir() {
-  const W = window.innerWidth, H = window.innerHeight, A = W / H;
+  const W = window.innerWidth, H = raiz.value?.clientHeight || window.innerHeight, A = W / H;
   if (tactil && W === ultimoW) return;
   ultimoW = W;
   let s, fx;
@@ -130,7 +133,7 @@ const pct = (v, total) => `${(v / total) * 100}%`;
 </script>
 
 <template>
-  <div class="fondo" :class="{ encendido: props.encendido }" aria-hidden="true">
+  <div ref="raiz" class="fondo" :class="{ encendido: props.encendido }" aria-hidden="true">
     <!-- Franja superior extendida (pantallas verticales) -->
     <svg v-if="extension.alto" class="extension" :width="'100%'" :height="extension.alto">
       <line v-for="(l, i) in extension.lineas" :key="'l' + i" :x1="l[0][0]" :y1="l[0][1]" :x2="l[1][0]" :y2="l[1][1]" />
@@ -190,10 +193,10 @@ const pct = (v, total) => `${(v / total) * 100}%`;
 
 <style scoped>
 .fondo {
-  position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  position: fixed; left: 0; right: 0; bottom: 0; height: 100vh; height: 100lvh; z-index: 0; overflow: hidden; pointer-events: none;
   background: linear-gradient(180deg, #0F1C25 0%, #12202A 52%, #111D27 70%, #1E150F 86%, #241710 100%);
 }
-/* anclada al borde inferior con CSS: sigue al borde aunque cambie la barra del navegador */
+/* anclada al borde inferior del fondo */
 .escenario { position: absolute; bottom: 0; }
 .capas { position: absolute; inset: 0; }
 .foto { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; }
