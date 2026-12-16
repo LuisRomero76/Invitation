@@ -1,14 +1,14 @@
-// Datos del video. Mantener en sintonía con public/config.js de la página.
+// Datos del video. Mantener en sintonía con web/src/config.js de la página.
 export const DATOS = {
   nombres: "Luis F.",
   apellidos: "Romero Taboada",
+  iniciales: "LR",
   titulo: "Ingeniero de Sistemas",
   universidad: "Universidad San Francisco Xavier de Chuquisaca",
   diaSemana: "Viernes",
-  dia: "18",
+  dia: 18,
   mes: "Diciembre",
   anio: "2026",
-  fechaTexto: "Viernes 18 de diciembre de 2026",
   acto: {
     hora: "", // vacío = "Hora por confirmar"
     lugar: "Facultad de Ciencias y Tecnología",
@@ -22,12 +22,12 @@ export const DATOS = {
   sitio: "invitation.lfromero.dev",
 };
 
+// Paleta de la página: azul noche y oro champán
 export const COLOR = {
-  azabache: "#09090A",
-  oro: "#D9B46A",
-  oroClaro: "#F5E3B0",
-  marfil: "#F4EFE6",
-  ceniza: "#A39E95",
-  linea: "rgba(217,180,106,.35)",
-  pastilla: "linear-gradient(100deg, #A87C35, #F2DC9E 35%, #D9B46A 60%, #B48840)",
+  noche: "#0B1620",
+  marino: "#13212C",
+  oro: "#D9B46C",
+  oroClaro: "#F2DDAE",
+  crema: "#F4EEE3",
+  humo: "#AEB8C2",
 };

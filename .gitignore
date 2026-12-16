@@ -29,3 +29,6 @@ Desktop.ini
 
 # Caché local del CLI de Cloudflare
 .cloudflare/
+
+# Música del video (con derechos de autor): solo local
+video/public/musica.mp3
