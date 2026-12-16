@@ -115,7 +115,6 @@ export const Apertura: React.FC<{ dur: number }> = ({ dur }) => {
 /* ===================== 2. Nombre y título ===================== */
 export const Nombre: React.FC<{ dur: number }> = ({ dur }) => {
   const f = useCurrentFrame();
-  const apellidos = DATOS.apellidos.toUpperCase().split("");
   const profesion = DATOS.titulo.toUpperCase();
   const escritas = Math.floor(avance(f, 112, 34, Easing.linear) * profesion.length);
   const cursor = f >= 108 && f < 170 && f % 16 < 9;
@@ -124,17 +123,7 @@ export const Nombre: React.FC<{ dur: number }> = ({ dur }) => {
     <Centro estilo={salida(f, dur)}>
       <Filete texto="Acto de colación · 2026" f={f} ini={6} />
       <div style={{ marginTop: 26 }}>
-        <Manuscrito texto={DATOS.nombres} f={f} ini={16} tam={150} />
-      </div>
-      <div style={{ display: "flex", marginTop: -6, fontFamily: F.titulo, fontWeight: 600, fontSize: 42, letterSpacing: "0.2em", marginRight: "-0.2em", color: COLOR.oro }}>
-        {apellidos.map((l, i) => {
-          const p = avance(f, 50 + i * 2.2, 18);
-          return (
-            <span key={i} style={{ display: "inline-block", minWidth: l === " " ? "0.4em" : undefined, opacity: p, transform: `translateY(${(1 - p) * 26}px)`, filter: `blur(${(1 - p) * 6}px)` }}>
-              {l}
-            </span>
-          );
-        })}
+        <Manuscrito texto={`${DATOS.nombres} ${DATOS.apellidos}`} f={f} ini={16} dur={68} tam={90} />
       </div>
       <div style={{ margin: "30px 0 32px" }}>
         <Ornamento f={f} ini={84} />
