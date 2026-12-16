@@ -81,24 +81,6 @@
   }
   if (tic()) { const id = setInterval(() => { if (!tic()) clearInterval(id); }, 1000); }
 
-  /* ---------- Música ---------- */
-  const audio = $("#audio");
-  const btnMusica = $("#musica");
-  audio.src = C.musica;
-  function setMusica(on) {
-    btnMusica.setAttribute("aria-pressed", String(on));
-    btnMusica.setAttribute("aria-label", on ? "Pausar música" : "Reproducir música");
-  }
-  function play() {
-    audio.volume = 0.5;
-    return audio.play().then(() => setMusica(true)).catch(() => setMusica(false));
-  }
-  let sinMusica = false;
-  audio.addEventListener("error", () => { sinMusica = true; btnMusica.hidden = true; });
-  btnMusica.addEventListener("click", () => {
-    if (audio.paused) play(); else { audio.pause(); setMusica(false); }
-  });
-
   /* ---------- Abrir la invitación: se lanza el birrete y se abre el telón ---------- */
   const P = () => window.Particulas;
   function abrir() {
@@ -122,7 +104,6 @@
       }, 750);
     }
 
-    if (!sinMusica) { btnMusica.hidden = false; play(); }
     iniciarRevelado();
   }
   $("#abrir").addEventListener("click", abrir);

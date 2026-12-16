@@ -52,6 +52,5 @@ window.INVITACION = {
     cierre: "2026-12-19T00:00:00-04:00",
   },
 
-  musica: "assets/musica.mp3",
   sitio: "invitation.lfromero.dev",
 };
