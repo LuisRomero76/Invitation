@@ -1,6 +1,6 @@
 import React from "react";
 import { Audio } from "@remotion/media";
-import { AbsoluteFill, Sequence, getStaticFiles, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Sequence, getStaticFiles, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Confeti, Marco, type Estallido } from "./Adornos";
 import { Apertura, Cierre, Fecha, Nombre, Programa } from "./Escenas";
 import { Escenario, temblor } from "./Fondo";
@@ -23,11 +23,20 @@ const CONFETI: Estallido[] = [
   { f: ESCENAS.cierre.de + 70, x: 0, y: 0, n: 150, lluvia: true, semilla: "lluvia" },
 ];
 
-// La música se usa solo si existe video/public/musica.mp3 ("Amigos", Enanitos Verdes).
+// La música se usa solo si existe video/public/musica1.mp3.
 // Tramo: los primeros 37 segundos de la canción.
-const MUSICA = "musica.mp3";
+const MUSICA = "musica1.mp3";
 const INICIO_MUSICA = 0; // segundos
 const hayMusica = () => getStaticFiles().some((f) => f.name === MUSICA);
+
+/* Volumen: entra bajo y sube hasta que "Invitación especial" termina de aparecer
+   (cuadro ~70); al final baja poco a poco durante los últimos 6 s. */
+const VOL = 0.9;
+const volumenMusica = (v: number, fps: number, dur: number) => {
+  const entrada = interpolate(v, [0, 70], [0, 1], { ...FIJO, easing: Easing.in(Easing.quad) });
+  const salida = interpolate(v, [dur - 6 * fps, dur], [1, 0], { ...FIJO, easing: Easing.out(Easing.quad) });
+  return VOL * (0.06 + 0.94 * entrada) * salida;
+};
 
 export const Invitacion: React.FC = () => {
   const f = useCurrentFrame();
@@ -54,7 +63,7 @@ export const Invitacion: React.FC = () => {
         <Audio
           src={staticFile(MUSICA)}
           trimBefore={Math.round(INICIO_MUSICA * fps)}
-          volume={(v) => interpolate(v, [0, fps * 0.8, durationInFrames - 2.5 * fps, durationInFrames], [0, 0.9, 0.9, 0], FIJO)}
+          volume={(v) => volumenMusica(v, fps, durationInFrames)}
         />
       )}
     </AbsoluteFill>
