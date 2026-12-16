@@ -23,8 +23,12 @@ const CONFETI: Estallido[] = [
   { f: ESCENAS.cierre.de + 70, x: 0, y: 0, n: 150, lluvia: true, semilla: "lluvia" },
 ];
 
-// La música se usa solo si existe video/public/musica.mp3
+// La música se usa solo si existe video/public/musica.mp3 ("Amigos", Enanitos Verdes).
+// Tramo elegido: desde 1:54.83, para que el golpe que sigue a la pausa de 1:58.8
+// caiga justo cuando se rompe el sello (fotograma 119), y el final enérgico de la
+// canción acompañe el confeti.
 const MUSICA = "musica.mp3";
+const INICIO_MUSICA = 114.83; // segundos
 const hayMusica = () => getStaticFiles().some((f) => f.name === MUSICA);
 
 export const Invitacion: React.FC = () => {
@@ -51,7 +55,8 @@ export const Invitacion: React.FC = () => {
       {hayMusica() && (
         <Audio
           src={staticFile(MUSICA)}
-          volume={(v) => interpolate(v, [0, fps, durationInFrames - 2 * fps, durationInFrames], [0, 0.85, 0.85, 0], FIJO)}
+          trimBefore={Math.round(INICIO_MUSICA * fps)}
+          volume={(v) => interpolate(v, [0, fps * 0.8, durationInFrames - 2.5 * fps, durationInFrames], [0, 0.9, 0.9, 0], FIJO)}
         />
       )}
     </AbsoluteFill>
