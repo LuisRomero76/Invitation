@@ -75,8 +75,7 @@ body.cerrado { overflow: hidden; }
 .sello__anillo { transform-origin: 60px 60px; animation: girar 40s linear infinite; }
 .sello__letras { font-family: var(--f-titulo); font-weight: 600; font-size: 31px; letter-spacing: .02em; }
 
-.portada__nombre { margin: 1.3rem 0 0; font-family: var(--f-firma); font-weight: 400; font-size: clamp(3.6rem, 17vw, 5.6rem); line-height: 1; color: var(--crema); animation: subir 1.2s var(--suave) 1.35s both; }
-.portada__apellidos { margin: .5rem 0 0; font-family: var(--f-titulo); font-weight: 500; font-size: .95rem; letter-spacing: .34em; text-transform: uppercase; color: var(--oro-claro); padding-left: .34em; animation: subir 1s var(--suave) 1.55s both; }
+.portada__nombre { margin: 1.3rem 0 0; font-family: var(--f-firma); font-weight: 400; font-size: clamp(1.8rem, 8.4vw, 4rem); line-height: 1.15; white-space: nowrap; padding: 0 .15em; color: var(--crema); animation: subir 1.2s var(--suave) 1.35s both; }
 .portada__fecha {
   display: flex; align-items: center; gap: .8rem; margin: 1.4rem 0 2.2rem;
   font-family: var(--f-titulo); font-size: .85rem; letter-spacing: .22em; text-transform: uppercase; color: var(--humo);
@@ -104,16 +103,14 @@ body.cerrado { overflow: hidden; }
   min-height: 100svh; display: grid; align-content: start; justify-items: center; text-align: center;
   padding: clamp(3.4rem, 9vh, 6rem) 0 0; position: relative;
 }
-.hero__nombre { margin: 1.1rem 0 0; display: grid; justify-items: center; font-weight: 400; }
-.pila { font-family: var(--f-firma); font-weight: 400; font-size: clamp(5rem, 25vw, 9.5rem); line-height: .95; color: var(--crema); padding: 0 .1em; }
-.apellidos { margin-top: .35rem; font-family: var(--f-titulo); font-weight: 600; font-size: clamp(1.05rem, 5.6vw, 1.75rem); letter-spacing: .2em; text-transform: uppercase; color: var(--oro); padding-left: .2em; }
+/* Nombre completo en una sola línea, manuscrito */
+.hero__nombre { margin: 1.1rem 0 0; font-family: var(--f-firma); font-weight: 400; font-size: clamp(1.8rem, 8.6vw, 4.3rem); line-height: 1.15; white-space: nowrap; color: var(--crema); padding: 0 .15em; }
 .hero .ornamento { margin: 1.1rem 0 1.2rem; }
 .profesion {
-  display: inline-flex; align-items: center; gap: .65rem; margin: 0; padding: .55rem 1.2rem .55rem .55rem;
+  display: inline-flex; align-items: center; gap: .65rem; margin: 0; padding: .6rem 1.4rem;
   border: 1px solid rgba(217,180,108,.55); border-radius: 999px; background: rgba(9,17,25,.45);
   font-family: var(--f-titulo); font-weight: 500; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--oro-claro);
 }
-.profesion__marca { display: grid; place-items: center; padding: .22rem .5rem; border-radius: 999px; background: var(--oro); color: var(--tinta); font-family: ui-monospace, Consolas, monospace; font-size: .74rem; font-weight: 700; letter-spacing: 0; }
 .hero__uni { margin: .8rem 0 0; color: var(--humo); font-style: italic; font-size: 1.12rem; max-width: 21rem; line-height: 1.35; }
 .fecha { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; text-align: left; }
 .fecha__dia { font-family: var(--f-titulo); font-weight: 500; font-size: 3.4rem; line-height: .9; color: var(--oro-claro); }
@@ -136,7 +133,6 @@ body.cerrado { overflow: hidden; }
 /* Coreografía del encabezado al encender las velas */
 .hero__a { animation: subir 1s var(--suave) 1.6s both; }
 .hero__b { animation: aparecerNombre 1.8s var(--suave) 1.8s both; }
-.hero__c { animation: espaciar 1.4s var(--suave) 2.2s both; }
 .hero__o { animation: abrirse 1.2s var(--suave) 2.4s both; }
 .hero__d { animation: subir 1s var(--suave) 2.55s both; }
 .hero__e { animation: subir 1s var(--suave) 2.7s both; }
@@ -186,7 +182,6 @@ body.cerrado { overflow: hidden; }
 @keyframes estampar { 0% { opacity: 0; transform: scale(1.35) rotate(8deg); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
 @keyframes girar { to { transform: rotate(360deg); } }
 @keyframes aparecerNombre { from { opacity: 0; transform: translateY(26px) scale(.96); filter: blur(10px); } }
-@keyframes espaciar { from { opacity: 0; letter-spacing: .55em; } }
 @keyframes gotear { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
 
 @media (min-width: 760px) {

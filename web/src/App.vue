@@ -87,8 +87,7 @@ onMounted(() => {
           <ellipse cx="42" cy="33" rx="15" ry="7" transform="rotate(-30 42 33)" fill="#fff" opacity=".07" />
         </svg>
       </div>
-      <p class="portada__nombre">{{ C.graduado.nombres }}</p>
-      <p class="portada__apellidos">{{ C.graduado.apellidos }}</p>
+      <p class="portada__nombre">{{ C.graduado.nombres }} {{ C.graduado.apellidos }}</p>
       <p class="portada__fecha"><span>18</span><i></i><span>Diciembre</span><i></i><span>2026</span></p>
       <button class="boton boton--lleno portada__boton" type="button" @click="abrir">Abrir invitación</button>
       <p class="portada__pista">Acto de colación · Ingeniería de Sistemas</p>
@@ -99,12 +98,9 @@ onMounted(() => {
     <!-- Encabezado -->
     <header class="hero">
       <p class="filete hero__a">Acto de colación · 2026</p>
-      <h1 class="hero__nombre">
-        <span class="pila hero__b">{{ C.graduado.nombres }}</span>
-        <span class="apellidos hero__c">{{ C.graduado.apellidos }}</span>
-      </h1>
+      <h1 class="hero__nombre hero__b">{{ C.graduado.nombres }} {{ C.graduado.apellidos }}</h1>
       <span class="ornamento hero__o" aria-hidden="true"><i></i><b></b><i></i></span>
-      <p class="profesion hero__d"><span class="profesion__marca" aria-hidden="true">&lt;/&gt;</span>{{ C.graduado.titulo }}</p>
+      <p class="profesion hero__d">{{ C.graduado.titulo }}</p>
       <p class="hero__uni hero__e">{{ C.graduado.universidadCorta }}</p>
       <div class="fecha hero__f">
         <span class="fecha__dia">18</span>

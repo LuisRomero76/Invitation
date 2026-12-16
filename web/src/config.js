@@ -9,7 +9,7 @@ export const INVITACION = {
   graduado: {
     nombres: "Luis F.",
     apellidos: "Romero Taboada",
-    titulo: "Ingeniero de Sistemas",
+    titulo: "Ingeniería de Sistemas",
     universidad: "Universidad Mayor, Real y Pontificia de San Francisco Xavier de Chuquisaca",
     universidadCorta: "Universidad San Francisco Xavier de Chuquisaca",
   },
