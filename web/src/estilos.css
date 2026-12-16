@@ -54,11 +54,9 @@ body.cerrado { overflow: hidden; }
 
 /* Superficie de vidrio azul para los bloques */
 .vidrio {
-  background: linear-gradient(160deg, rgba(20,34,46,.86), rgba(9,17,25,.9));
+  background: linear-gradient(160deg, rgba(20,34,46,.93), rgba(9,17,25,.95));
   border: 1px solid rgba(217,180,108,.24);
   box-shadow: inset 0 1px 0 rgba(242,221,174,.08), 0 24px 50px rgba(0,0,0,.45);
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
 }
 
 /* ============================================================
@@ -127,7 +125,7 @@ body.cerrado { overflow: hidden; }
   display: grid; justify-items: center; gap: .45rem; text-decoration: none;
   font-family: var(--f-titulo); font-size: .72rem; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--crema);
 }
-.desliza span { padding: .45rem .8rem .4rem 1.1rem; border-radius: 999px; background: rgba(9,17,25,.7); backdrop-filter: blur(6px); }
+.desliza span { padding: .45rem .8rem .4rem 1.1rem; border-radius: 999px; background: rgba(9,17,25,.78); }
 .desliza i { width: 1px; height: 2.2rem; background: linear-gradient(var(--oro), transparent); transform-origin: top; animation: gotear 2.2s ease-in-out infinite; }
 @media (orientation: portrait) {
   /* el bloque del nombre se centra en el espacio libre sobre los objetos */
@@ -179,7 +177,7 @@ body.cerrado { overflow: hidden; }
 .pie__firma { margin: .2rem 0 0; font-family: var(--f-firma); font-size: 2.8rem; line-height: 1.2; color: var(--oro-claro); }
 
 /* Revelado al hacer scroll */
-.revelar { opacity: 0; transform: translateY(36px); transition: opacity 1s ease, transform 1.1s var(--suave); }
+.revelar { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .8s var(--suave); }
 .revelar.visible { opacity: 1; transform: none; }
 
 @keyframes subir { from { opacity: 0; transform: translateY(18px); } }

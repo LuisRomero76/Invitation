@@ -1,6 +1,5 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from "vue";
-import { reducido } from "../util.js";
 
 /*
  * Fondo fotográfico + capas animadas alineadas con la foto.
@@ -66,12 +65,19 @@ function redExtra(ancho, alto) {
   extension.value = { alto, nodos: pts, lineas };
 }
 
-/* Encaje responsivo: horizontal = cubrir; vertical = foto ampliada y anclada abajo */
-const escenario = ref({ w: IW, h: IH, x: 0, y: 0 });
+/* Encaje responsivo: horizontal = cubrir; vertical = foto ampliada y anclada abajo.
+   En celulares, al hacer scroll aparece y desaparece la barra del navegador y cambia
+   el alto de la ventana: eso NO debe mover la foto, así que solo se recalcula
+   cuando cambia el ancho (girar el teléfono) o en computadoras. */
+const escenario = ref({ w: IW, h: IH, x: 0 });
 const vertical = ref(false);
 const ancho = ref(false);
+let ultimoW = 0;
+const tactil = window.matchMedia("(pointer: coarse)").matches;
 function medir() {
   const W = window.innerWidth, H = window.innerHeight, A = W / H;
+  if (tactil && W === ultimoW) return;
+  ultimoW = W;
   let s, fx;
   if (A > 1.9) {
     // ultrapanorámico: no se amplía de más; los costados se funden con el azul
@@ -89,81 +95,36 @@ function medir() {
     fx = 0.5 + 0.28 * t;
   }
   const w = IW * s, h = IH * s;
-  escenario.value = { w, h, x: (W - w) * fx, y: H - h }; // anclada abajo
+  escenario.value = { w, h, x: (W - w) * fx };
   vertical.value = H - h > 4;
   ancho.value = w < W - 4;
-  if (vertical.value) redExtra(W, H - h + h * 0.18);
+  // la red extra cubre de sobra la franja superior, aunque luego crezca la ventana
+  if (vertical.value) redExtra(W, H - h + h * 0.18 + 120);
   else extension.value = { alto: 0, nodos: [], lineas: [] };
 }
 
-/* Bokeh: discos dorados desenfocados que flotan */
-const lienzo = ref(null);
-let ctx, discos = [], raf = 0, W = 0, H = 0, quieto = false;
-function prepararBokeh() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  W = window.innerWidth; H = window.innerHeight;
-  lienzo.value.width = W * dpr; lienzo.value.height = H * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const n = Math.round(Math.min(26, Math.max(12, (W * H) / 42000)));
-  const base = Math.min(W, H);
-  discos = Array.from({ length: n }, () => ({
-    x: Math.random() * W,
-    y: Math.random() * H * 0.85,
-    r: base * (0.012 + Math.random() * 0.035),
-    vx: (Math.random() - 0.5) * 0.06,
-    vy: -0.04 - Math.random() * 0.1,
-    a: 0.08 + Math.random() * 0.16,
-    fase: Math.random() * Math.PI * 2,
-    vel: 0.3 + Math.random() * 0.6,
+/* Bokeh: discos dorados desenfocados que flotan, animados solo con CSS */
+const discos = (() => {
+  let s = 29;
+  const r = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+  return Array.from({ length: 18 }, () => ({
+    x: (r() * 100).toFixed(1),
+    y: (r() * 92).toFixed(1),
+    t: (2.4 + r() * 6.5).toFixed(1),          // tamaño en vmin
+    a: (0.1 + r() * 0.2).toFixed(2),           // opacidad
+    dx: ((r() - 0.5) * 8).toFixed(1),          // deriva en vw
+    dy: (-3 - r() * 9).toFixed(1),             // sube en vh
+    dur: (14 + r() * 14).toFixed(1),
+    brillo: (3 + r() * 4).toFixed(1),
+    retraso: (-r() * 20).toFixed(1),
   }));
-}
-function dibujarBokeh(t) {
-  ctx.clearRect(0, 0, W, H);
-  ctx.globalCompositeOperation = "lighter";
-  for (const d of discos) {
-    if (!quieto) {
-      d.x += d.vx; d.y += d.vy;
-      if (d.y < -d.r * 2) { d.y = H * 0.9 + d.r; d.x = Math.random() * W; }
-      if (d.x < -d.r * 2) d.x = W + d.r; else if (d.x > W + d.r * 2) d.x = -d.r;
-    }
-    const alfa = d.a * (0.55 + 0.45 * Math.sin(t * 0.001 * d.vel + d.fase));
-    const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r);
-    g.addColorStop(0, `rgba(240,196,120,${alfa})`);
-    g.addColorStop(0.72, `rgba(232,180,100,${alfa * 0.8})`);
-    g.addColorStop(1, "rgba(232,180,100,0)");
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-}
-function cuadro(t) {
-  dibujarBokeh(t);
-  raf = requestAnimationFrame(cuadro);
-}
-
-function alCambiarTamano() { medir(); prepararBokeh(); if (quieto) dibujarBokeh(0); }
-function alVisibilidad() {
-  if (quieto) return;
-  if (document.hidden) cancelAnimationFrame(raf);
-  else raf = requestAnimationFrame(cuadro);
-}
+})();
 
 onMounted(() => {
-  quieto = reducido();
   medir();
-  ctx = lienzo.value.getContext("2d");
-  prepararBokeh();
-  if (quieto) dibujarBokeh(0);
-  else raf = requestAnimationFrame(cuadro);
-  window.addEventListener("resize", alCambiarTamano);
-  document.addEventListener("visibilitychange", alVisibilidad);
+  window.addEventListener("resize", medir);
 });
-onBeforeUnmount(() => {
-  cancelAnimationFrame(raf);
-  window.removeEventListener("resize", alCambiarTamano);
-  document.removeEventListener("visibilitychange", alVisibilidad);
-});
+onBeforeUnmount(() => window.removeEventListener("resize", medir));
 
 const pct = (v, total) => `${(v / total) * 100}%`;
 </script>
@@ -179,9 +140,9 @@ const pct = (v, total) => `${(v / total) * 100}%`;
     <div
       class="escenario"
       :class="{ vertical, ancho }"
-      :style="{ width: escenario.w + 'px', height: escenario.h + 'px', transform: `translate(${escenario.x}px, ${escenario.y}px)` }"
+      :style="{ width: escenario.w + 'px', height: escenario.h + 'px', left: escenario.x + 'px' }"
     >
-      <div class="acercamiento">
+      <div class="capas">
         <img class="foto" src="/assets/fondo.webp" :width="IW" :height="IH" alt="" fetchpriority="high" />
 
         <!-- Red: nodos que parpadean y pulsos que viajan -->
@@ -210,7 +171,18 @@ const pct = (v, total) => `${(v / total) * 100}%`;
       </div>
     </div>
 
-    <canvas ref="lienzo" class="bokeh"></canvas>
+    <div class="bokeh">
+      <span
+        v-for="(d, i) in discos"
+        :key="'b' + i"
+        class="disco"
+        :style="{
+          left: d.x + '%', top: d.y + '%', width: d.t + 'vmin',
+          '--a': d.a, '--dx': d.dx + 'vw', '--dy': d.dy + 'vh',
+          '--dur': d.dur + 's', '--brillo': d.brillo + 's', '--retraso': d.retraso + 's',
+        }"
+      ><i></i></span>
+    </div>
     <div class="velo-bajo"></div>
     <div class="penumbra"></div>
   </div>
@@ -221,12 +193,9 @@ const pct = (v, total) => `${(v / total) * 100}%`;
   position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
   background: linear-gradient(180deg, #0F1C25 0%, #12202A 52%, #111D27 70%, #1E150F 86%, #241710 100%);
 }
-.escenario { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
-.acercamiento {
-  position: absolute; inset: 0; transform-origin: 22% 100%;
-  transform: scale(calc(1 + var(--avance, 0) * 0.06));
-  transition: transform .3s linear;
-}
+/* anclada al borde inferior con CSS: sigue al borde aunque cambie la barra del navegador */
+.escenario { position: absolute; bottom: 0; }
+.capas { position: absolute; inset: 0; }
 .foto { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; }
 .escenario.vertical .foto {
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%);
@@ -274,7 +243,13 @@ const pct = (v, total) => `${(v / total) * 100}%`;
 .encendido .halo { opacity: 1; }
 
 /* Bokeh y penumbra */
-.bokeh { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bokeh { position: absolute; inset: 0; overflow: hidden; }
+.disco { position: absolute; aspect-ratio: 1; animation: deriva var(--dur) ease-in-out infinite alternate var(--retraso); will-change: transform; }
+.disco i {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(240, 196, 120, 1), rgba(232, 180, 100, .8) 72%, rgba(232, 180, 100, 0));
+  opacity: var(--a); animation: destello var(--brillo) ease-in-out infinite alternate var(--retraso);
+}
 .penumbra { position: absolute; inset: 0; background: #050A10; opacity: .8; transition: opacity 2.6s ease .5s; }
 .encendido .penumbra { opacity: 0; }
 
@@ -289,11 +264,13 @@ const pct = (v, total) => `${(v / total) * 100}%`;
   63% { transform: scale(.97, 1.1) skewX(-1deg); }
   82% { transform: scale(1.02, .97) skewX(3deg); }
 }
-@keyframes respirar { 0%, 100% { scale: 1; filter: brightness(1); } 35% { scale: .92; filter: brightness(.8); } 70% { scale: 1.06; filter: brightness(1.12); } }
+@keyframes respirar { 0%, 100% { scale: 1; } 35% { scale: .88; } 70% { scale: 1.08; } }
+@keyframes deriva { to { transform: translate(var(--dx), var(--dy)); } }
+@keyframes destello { from { opacity: calc(var(--a) * .35); } to { opacity: var(--a); } }
 @keyframes titilar { 0%, 100% { opacity: 0; } 50% { opacity: .85; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .llama, .halo, .nodo, .extension circle { animation: none !important; }
+  .llama, .halo, .nodo, .extension circle, .disco, .disco i { animation: none !important; }
   .nodo { opacity: .5; }
   .pulso { display: none; }
 }

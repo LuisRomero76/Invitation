@@ -1,5 +1,5 @@
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
+import { nextTick, onMounted, ref } from "vue";
 import { INVITACION as C } from "./config.js";
 import { nombreCompleto } from "./util.js";
 import Confeti from "./components/Confeti.vue";
@@ -31,17 +31,10 @@ const vRevelar = {
     el.classList.add("revelar");
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { el.classList.add("visible"); io.disconnect(); }
-    }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0, rootMargin: "0px 0px 12% 0px" }); // se activa justo antes de entrar en pantalla
     io.observe(el);
   },
 };
-
-/* El fondo se acerca un poco a medida que se baja por la página */
-function alScroll() {
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  const avance = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-  document.documentElement.style.setProperty("--avance", avance.toFixed(3));
-}
 
 async function abrir() {
   if (abierto.value) return;
@@ -58,9 +51,7 @@ function celebrar(x, y) { confeti.value?.estallido(x, y, 110); }
 onMounted(() => {
   document.body.classList.add("cerrado");
   setTimeout(() => (listo.value = true), 150);
-  window.addEventListener("scroll", alScroll, { passive: true });
 });
-onBeforeUnmount(() => window.removeEventListener("scroll", alScroll));
 </script>
 
 <template>
