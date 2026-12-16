@@ -141,14 +141,11 @@ export const Nombre: React.FC<{ dur: number }> = ({ dur }) => {
       </div>
       <div
         style={{
-          display: "flex", alignItems: "center", gap: 16, padding: "13px 30px 13px 14px", borderRadius: 999,
+          display: "flex", alignItems: "center", gap: 16, padding: "14px 34px", borderRadius: 999,
           border: "1.5px solid rgba(217,180,108,.55)", background: "rgba(11,22,32,.62)",
           opacity: avance(f, 100, 10), transform: `scale(${0.85 + 0.15 * pastilla})`,
         }}
       >
-        <span style={{ fontFamily: F.titulo, fontWeight: 700, fontSize: 15, color: COLOR.noche, background: COLOR.oro, borderRadius: 8, padding: "6px 9px" }}>
-          {"</>"}
-        </span>
         <span style={{ fontFamily: F.titulo, fontWeight: 500, fontSize: 24, letterSpacing: "0.16em", color: COLOR.crema, whiteSpace: "pre" }}>
           {profesion.slice(0, escritas)}
           <span style={{ display: "inline-block", width: 0, position: "relative" }}>

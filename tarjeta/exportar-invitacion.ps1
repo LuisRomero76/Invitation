@@ -1,5 +1,4 @@
-# Genera las imagenes de la invitacion con Microsoft Edge en modo headless:
-#   invitacion-9x16  (1080x1920)  y  invitacion-3x4  (1080x1440), en PNG y JPG.
+# Genera la imagen de la invitacion (3:4, 1080x1440) en PNG y JPG con Microsoft Edge en modo headless.
 # Uso:  powershell -ExecutionPolicy Bypass -File tarjeta\exportar-invitacion.ps1
 $ErrorActionPreference = "Stop"
 $edge = @(
@@ -17,8 +16,7 @@ $param = New-Object System.Drawing.Imaging.EncoderParameters 1
 $param.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), 92L
 
 $formatos = @(
-  @{ nombre = "invitacion-9x16"; h = 1920; q = "" },
-  @{ nombre = "invitacion-3x4";  h = 1440; q = "?f=34" }
+  @{ nombre = "invitacion-3x4"; h = 1440; q = "" }
 )
 foreach ($s in $formatos) {
   $png = Join-Path $dir "$($s.nombre).png"

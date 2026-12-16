@@ -3,7 +3,7 @@ export const DATOS = {
   nombres: "Luis F.",
   apellidos: "Romero Taboada",
   iniciales: "LR",
-  titulo: "Ingeniero de Sistemas",
+  titulo: "Ingeniería de Sistemas",
   universidad: "Universidad San Francisco Xavier de Chuquisaca",
   diaSemana: "Viernes",
   dia: 18,
