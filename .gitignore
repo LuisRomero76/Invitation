@@ -7,8 +7,9 @@
 # Cloudflare / Wrangler
 .wrangler/
 
-# Dependencias y registros
+# Dependencias, compilados y registros
 node_modules/
+dist/
 npm-debug.log*
 *.log
 

@@ -1,8 +1,12 @@
 name = "invitacion-graduacion"
 compatibility_date = "2026-12-01"
 
+# La página está en web/ (Vue + Vite). Antes de cada despliegue se construye en web/dist.
+[build]
+command = "cd web && npm ci && npm run build"
+
 [assets]
-directory = "./public"
+directory = "./web/dist"
 
 [[routes]]
 pattern = "invitation.lfromero.dev"

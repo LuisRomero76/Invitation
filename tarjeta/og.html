@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Vista previa (1200×630)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
+<style>
+  /* Imagen para la vista previa del enlace (WhatsApp, redes). Se exporta con og.ps1 */
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0B1620; }
+  .lienzo { position: relative; width: 1200px; height: 630px; overflow: hidden; }
+  .foto { position: absolute; left: 0; bottom: 0; width: 1200px; height: 900px; object-fit: cover; }
+  .sombra { position: absolute; inset: 0; background: radial-gradient(46% 52% at 50% 33%, rgba(7,13,20,.82), rgba(7,13,20,.35) 70%, rgba(7,13,20,0)); }
+  .marco { position: absolute; inset: 18px; border: 1.4px solid #D3BD8B; }
+  .marco::after { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(211,189,139,.5); }
+  .texto { position: absolute; left: 0; right: 0; top: 52px; display: grid; justify-items: center; text-align: center; color: #F4EEE3; }
+  .filete { display: flex; align-items: center; gap: 16px; font: 500 17px "Cinzel", serif; letter-spacing: .3em; text-transform: uppercase; color: #D9B46C; }
+  .filete::before, .filete::after { content: ""; width: 44px; height: 1px; background: currentColor; opacity: .7; }
+  .nombre { margin: 6px 0 0; font: 400 132px/1 "Great Vibes", cursive; }
+  .apellidos { margin: 2px 0 0; font: 600 34px "Cinzel", serif; letter-spacing: .2em; padding-left: .2em; text-transform: uppercase; color: #D9B46C; }
+  .orn { display: flex; align-items: center; gap: 10px; margin: 16px 0 12px; color: #D9B46C; }
+  .orn i { width: 70px; height: 1px; background: linear-gradient(90deg, transparent, currentColor); }
+  .orn i:last-child { background: linear-gradient(270deg, transparent, currentColor); }
+  .orn b { width: 8px; height: 8px; border: 1px solid currentColor; transform: rotate(45deg); }
+  .detalle { margin: 0; font: italic 500 29px "Cormorant Garamond", serif; color: #F2DDAE; }
+</style>
+</head>
+<body>
+  <div class="lienzo">
+    <img class="foto" src="../web/public/assets/fondo.webp" alt="" />
+    <div class="sombra"></div>
+    <div class="marco"></div>
+    <div class="texto">
+      <p class="filete">Acto de colación · 2026</p>
+      <p class="nombre">Luis F.</p>
+      <p class="apellidos">Romero Taboada</p>
+      <span class="orn"><i></i><b></b><i></i></span>
+      <p class="detalle">Ingeniero de Sistemas · Viernes 18 de diciembre</p>
+    </div>
+  </div>
+</body>
+</html>
