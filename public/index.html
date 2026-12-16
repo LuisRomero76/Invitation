@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Invitación · Acto de Colación</title>
+  <meta name="description" content="Luis Fernando Romero Taboada se gradúa como Ingeniero de Sistemas. Viernes 18 de diciembre de 2026." />
+  <meta name="theme-color" content="#09090A" />
+
+  <!-- Vista previa al compartir en WhatsApp / redes -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Luis Fernando se gradúa 🎓 · Te invito a mi Acto de Colación" />
+  <meta property="og:description" content="Viernes 18 de diciembre · Ceremonia y celebración. Abre la invitación y confirma tu asistencia." />
+  <meta property="og:image" content="https://invitation.lfromero.dev/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://invitation.lfromero.dev/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="config.js"></script>
+</head>
+<body class="cerrado">
+
+  <!-- ===== Dibujos reutilizables ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Pliegues del satén: franjas claras y oscuras -->
+      <linearGradient id="g-pliegues" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#040405" />
+        <stop offset=".07" stop-color="#1A191D" />
+        <stop offset=".12" stop-color="#4A4850" />
+        <stop offset=".17" stop-color="#151417" />
+        <stop offset=".27" stop-color="#040405" />
+        <stop offset=".37" stop-color="#1F1E23" />
+        <stop offset=".44" stop-color="#5E5A64" />
+        <stop offset=".5" stop-color="#18171A" />
+        <stop offset=".6" stop-color="#050506" />
+        <stop offset=".7" stop-color="#26252A" />
+        <stop offset=".78" stop-color="#6C6872" />
+        <stop offset=".84" stop-color="#1C1B1E" />
+        <stop offset=".93" stop-color="#08080A" />
+        <stop offset="1" stop-color="#38363C" />
+      </linearGradient>
+      <!-- Sombra de arriba y abajo para dar volumen -->
+      <linearGradient id="g-volumen" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#000" stop-opacity=".75" />
+        <stop offset=".22" stop-color="#000" stop-opacity="0" />
+        <stop offset=".75" stop-color="#000" stop-opacity="0" />
+        <stop offset="1" stop-color="#000" stop-opacity=".7" />
+      </linearGradient>
+      <!-- Oro de las cintas: cambia de tono como si la cinta girara -->
+      <linearGradient id="g-cinta" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8A6326" />
+        <stop offset=".18" stop-color="#F6E2A8" />
+        <stop offset=".34" stop-color="#B98B3E" />
+        <stop offset=".5" stop-color="#FFF1C8" />
+        <stop offset=".66" stop-color="#A97B33" />
+        <stop offset=".82" stop-color="#F0D592" />
+        <stop offset="1" stop-color="#8A6326" />
+      </linearGradient>
+      <linearGradient id="g-oro" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F7E4AE" />
+        <stop offset=".45" stop-color="#D9B46A" />
+        <stop offset="1" stop-color="#9E742F" />
+      </linearGradient>
+      <linearGradient id="g-tapa" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3A383E" />
+        <stop offset="1" stop-color="#0B0B0C" />
+      </linearGradient>
+      <linearGradient id="g-gorro" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#050505" />
+        <stop offset=".55" stop-color="#2A292E" />
+        <stop offset="1" stop-color="#050505" />
+      </linearGradient>
+      <filter id="f-suave"><feGaussianBlur stdDeviation="2.2" /></filter>
+
+      <symbol id="cortina" viewBox="0 0 100 1000" preserveAspectRatio="none">
+        <path d="M0 0 H100 C97 280 86 430 85 600 C84 760 92 880 97 1000 H0 Z" fill="url(#g-pliegues)" />
+        <g fill="none" stroke="#fff" filter="url(#f-suave)">
+          <path d="M78 0 C75 280 66 430 65 600 C64 760 71 880 75 1000" stroke-opacity=".08" stroke-width="5" />
+          <path d="M44 0 C42 300 37 450 37 600 C37 760 40 880 42 1000" stroke-opacity=".07" stroke-width="4" />
+          <path d="M96 0 C93 280 83 430 82 600 C81 760 89 880 94 1000" stroke-opacity=".12" stroke-width="2" />
+        </g>
+        <path d="M0 0 H100 C97 280 86 430 85 600 C84 760 92 880 97 1000 H0 Z" fill="url(#g-volumen)" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===== Fondo vivo ===== -->
+  <div class="ambiente" aria-hidden="true"><span></span><span></span></div>
+  <div class="telon" aria-hidden="true">
+    <svg class="cortina cortina--izq"><use href="#cortina" /></svg>
+    <svg class="cortina cortina--der"><use href="#cortina" /></svg>
+  </div>
+  <canvas id="particulas" aria-hidden="true"></canvas>
+
+  <!-- ===== Resumen con el telón cerrado ===== -->
+  <div class="previa" id="previa">
+    <p class="previa__pre">Tienes una invitación</p>
+    <svg class="previa__birrete" id="birrete-previa" viewBox="0 0 200 150" aria-hidden="true">
+      <path class="birrete__gorro" d="M52 62 V92 C52 114 148 114 148 92 V62 Z" fill="url(#g-gorro)" />
+      <path d="M52 92 C52 114 148 114 148 92" fill="none" stroke="url(#g-oro)" stroke-width="5" />
+      <polygon points="8,52 100,86 192,52 192,58 100,92 8,58" fill="url(#g-oro)" />
+      <polygon points="100,18 192,52 100,86 8,52" fill="url(#g-tapa)" stroke="url(#g-oro)" stroke-width="1.6" stroke-linejoin="round" />
+      <path d="M100 52 Q140 52 168 64 V104" fill="none" stroke="#E9CD8C" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M162 104 H174 L178 132 H158 Z" fill="url(#g-oro)" />
+      <circle cx="100" cy="52" r="4" fill="url(#g-oro)" />
+    </svg>
+    <p class="previa__nombre" data-c="graduado.nombres"></p>
+    <p class="previa__fecha">18 · Diciembre · 2026</p>
+    <button class="abrir" id="abrir" type="button"><span>Abrir invitación</span></button>
+  </div>
+
+  <main id="contenido">
+
+    <!-- ===== Portada: la tarjeta de invitación ===== -->
+    <header class="portada" id="inicio">
+      <svg class="cinta cinta--alta" viewBox="0 0 160 360" aria-hidden="true">
+        <path pathLength="1" d="M150 -10 C95 30 150 70 118 104 C86 138 56 102 92 86 C132 68 150 150 104 186 C64 218 118 250 132 282 C146 314 112 340 120 372" />
+      </svg>
+      <svg class="cinta cinta--baja" viewBox="0 0 160 360" aria-hidden="true">
+        <path pathLength="1" d="M10 -12 C40 30 -6 70 30 110 C58 140 96 112 70 92 C40 70 8 150 52 190 C88 222 40 262 30 296 C22 326 58 344 44 374" />
+      </svg>
+
+      <p class="portada__pre ent" style="--d:1.6s">Acto de colación</p>
+
+      <div class="birrete-caja ent" style="--d:1.15s">
+        <svg class="birrete" id="birrete" viewBox="0 0 200 150" aria-hidden="true">
+          <path class="birrete__gorro" d="M52 62 V92 C52 114 148 114 148 92 V62 Z" fill="url(#g-gorro)" />
+          <path d="M52 92 C52 114 148 114 148 92" fill="none" stroke="url(#g-oro)" stroke-width="5" />
+          <polygon points="8,52 100,86 192,52 192,58 100,92 8,58" fill="url(#g-oro)" />
+          <polygon points="100,18 192,52 100,86 8,52" fill="url(#g-tapa)" stroke="url(#g-oro)" stroke-width="1.6" stroke-linejoin="round" />
+          <g class="birrete__borla">
+            <path d="M100 52 Q140 52 168 64 V104" fill="none" stroke="#E9CD8C" stroke-width="2.2" stroke-linecap="round" />
+            <rect x="163" y="100" width="10" height="7" rx="2" fill="url(#g-oro)" />
+            <path d="M162 107 H174 L178 136 H158 Z" fill="url(#g-oro)" />
+            <path d="M162 112 L160 136 M166 112 L165 136 M170 112 L171 136 M174 112 L176 136" stroke="#8A6326" stroke-width=".8" />
+          </g>
+          <circle cx="100" cy="52" r="4" fill="url(#g-oro)" />
+        </svg>
+      </div>
+
+      <h1 class="nombre">
+        <span class="nombre__pila ent ent--firma" style="--d:1.9s" data-c="graduado.nombres"></span>
+        <span class="nombre__apellido ent ent--espaciado" style="--d:2.4s" data-c="graduado.apellidos"></span>
+      </h1>
+
+      <p class="pastilla ent" style="--d:2.8s">Se gradúa como</p>
+      <p class="profesion ent" style="--d:3s" data-c="graduado.titulo"></p>
+      <p class="portada__uni ent" style="--d:3.15s" data-c="graduado.universidadCorta"></p>
+
+      <div class="fecha ent" style="--d:3.35s" aria-label="Viernes 18 de diciembre de 2026">
+        <span class="fecha__lado">Viernes</span>
+        <span class="fecha__dia">18</span>
+        <span class="fecha__lado">Diciembre</span>
+        <span class="fecha__anio">2026</span>
+      </div>
+
+      <div class="portada__accion">
+        <a class="desliza" href="#mensaje" aria-label="Ver el resto de la invitación">
+          <span>Desliza</span><i aria-hidden="true"></i>
+        </a>
+      </div>
+    </header>
+
+    <div class="resto" id="resto">
+
+      <!-- ===== Mensaje ===== -->
+      <section class="bloque mensaje revelar" id="mensaje" aria-label="Mensaje">
+        <p class="saludo">Familia y amigos:</p>
+        <p class="mensaje__texto" data-c="mensaje"></p>
+        <blockquote class="cita">
+          <p data-c="frase.texto"></p>
+          <cite data-c="frase.autor"></cite>
+        </blockquote>
+      </section>
+
+      <!-- ===== Cuenta regresiva ===== -->
+      <section class="bloque revelar" aria-labelledby="t-cuenta">
+        <h2 class="titulo" id="t-cuenta">Faltan</h2>
+        <div class="cuenta" id="cuenta" role="timer" aria-live="off">
+          <div class="cuenta__celda"><span class="cuenta__num" id="c-dias">00</span><small>días</small></div>
+          <div class="cuenta__celda"><span class="cuenta__num" id="c-horas">00</span><small>horas</small></div>
+          <div class="cuenta__celda"><span class="cuenta__num" id="c-min">00</span><small>minutos</small></div>
+          <div class="cuenta__celda"><span class="cuenta__num" id="c-seg">00</span><small>segundos</small></div>
+        </div>
+        <p class="cuenta__fin" id="cuenta-fin" hidden></p>
+      </section>
+
+      <!-- ===== Programa del día ===== -->
+      <section class="bloque revelar" aria-labelledby="t-programa">
+        <h2 class="titulo" id="t-programa">El programa</h2>
+        <p class="programa__dia" data-c="acto.fechaTexto"></p>
+        <ol class="programa">
+          <li class="momento">
+            <p class="momento__hora" id="hora-acto"></p>
+            <h3>Ceremonia de colación</h3>
+            <p class="momento__lugar" data-c="acto.lugar"></p>
+            <p class="momento__dir" data-c="acto.direccion"></p>
+            <div class="momento__acciones">
+              <a class="boton" data-href="acto.mapsUrl" target="_blank" rel="noopener">Cómo llegar</a>
+              <a class="boton boton--sutil" data-cal="acto" target="_blank" rel="noopener">Agregar al calendario</a>
+            </div>
+          </li>
+          <li class="momento">
+            <p class="momento__hora" data-c="recepcion.hora"></p>
+            <h3 data-c="recepcion.titulo"></h3>
+            <p class="momento__lugar" data-c="recepcion.lugar"></p>
+            <p class="momento__dir" data-c="recepcion.direccion"></p>
+            <div class="momento__acciones">
+              <a class="boton" data-href="recepcion.mapsUrl" target="_blank" rel="noopener">Cómo llegar</a>
+              <a class="boton boton--sutil" data-cal="recepcion" target="_blank" rel="noopener">Agregar al calendario</a>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ===== Confirmación ===== -->
+      <section class="bloque revelar" id="confirmar" aria-labelledby="t-rsvp">
+        <h2 class="titulo" id="t-rsvp">Confirma tu asistencia</h2>
+        <p class="nota" id="rsvp-nota">Puedes confirmar hasta el día del acto, el 18 de diciembre.</p>
+        <form class="rsvp" id="rsvp" novalidate>
+          <label>
+            <span>Tu nombre</span>
+            <input name="nombre" type="text" autocomplete="name" required maxlength="80" />
+          </label>
+          <fieldset>
+            <legend>¿Podrás acompañarme?</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="asiste" value="Sí" checked /> <span>Sí, ahí estaré</span></label>
+              <label class="opcion"><input type="radio" name="asiste" value="No" /> <span>No podré ir</span></label>
+            </div>
+          </fieldset>
+          <label>
+            <span>Un mensaje para mí <em>(opcional)</em></span>
+            <textarea name="mensaje" rows="3" maxlength="500"></textarea>
+          </label>
+          <button class="boton boton--lleno" type="submit" id="rsvp-enviar">Enviar confirmación</button>
+          <p class="rsvp__estado" id="rsvp-estado" role="status" aria-live="polite"></p>
+        </form>
+        <p class="rsvp__cerrado" id="rsvp-cerrado" hidden>Las confirmaciones ya cerraron. ¡Gracias a todos los que me acompañaron!</p>
+      </section>
+
+      <footer class="pie revelar">
+        <div class="filete" aria-hidden="true"><span></span></div>
+        <p class="pie__gracias">Gracias por ser parte de este logro.</p>
+        <p class="pie__firma" data-c="graduado.nombres"></p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ===== Música ===== -->
+  <button class="musica" id="musica" type="button" aria-pressed="false" aria-label="Reproducir música" hidden>
+    <span class="musica__barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <audio id="audio" preload="none" loop></audio>
+
+  <script src="particulas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

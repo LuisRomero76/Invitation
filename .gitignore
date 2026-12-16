@@ -1,0 +1,27 @@
+# Secretos y variables de entorno
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+
+# Cloudflare / Wrangler
+.wrangler/
+
+# Dependencias y registros
+node_modules/
+npm-debug.log*
+*.log
+
+# Configuración local de herramientas
+.claude/
+.impeccable/
+.vscode/
+.idea/
+
+# Imágenes generadas por tarjeta/exportar.ps1
+tarjeta/*.png
+
+# Sistema operativo
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,9 @@
+name = "invitacion-graduacion"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+
+[[routes]]
+pattern = "invitation.lfromero.dev"
+custom_domain = true
