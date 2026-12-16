@@ -7,7 +7,7 @@
  */
 window.INVITACION = {
   graduado: {
-    nombres: "Luis Fernando",
+    nombres: "Luis F.",
     apellidos: "Romero Taboada",
     titulo: "Ingeniero de Sistemas",
     universidad: "Universidad Mayor, Real y Pontificia de San Francisco Xavier de Chuquisaca",
