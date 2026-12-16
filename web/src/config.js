@@ -38,7 +38,7 @@ export const INVITACION = {
   },
 
   mensaje:
-    "Terminé la carrera de Ingeniería de Sistemas y quiero celebrarlo con las personas que me acompañaron durante estos años. Te invito a mi Acto de Colación en la Facultad de Ciencias y Tecnología y, al terminar, a una cena en mi domicilio para brindar y pasar un buen rato juntos. Me dará mucho gusto contar contigo.",
+    "Terminé la carrera de Ingeniería de Sistemas y quiero celebrarlo con las personas que me acompañaron durante estos años. Te invito a mi Acto de Colación en la Facultad de Ciencias y Tecnología. Al terminar, te espero en mi domicilio para cenar, brindar y pasar un buen rato juntos. Me dará mucho gusto contar contigo.",
 
   frase: {
     texto: "El éxito es la suma de pequeños esfuerzos repetidos día tras día.",
