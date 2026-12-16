@@ -24,11 +24,9 @@ const CONFETI: Estallido[] = [
 ];
 
 // La música se usa solo si existe video/public/musica.mp3 ("Amigos", Enanitos Verdes).
-// Tramo elegido: desde 1:54.83, para que el golpe que sigue a la pausa de 1:58.8
-// caiga justo cuando se rompe el sello (fotograma 119), y el final enérgico de la
-// canción acompañe el confeti.
+// Tramo: los primeros 37 segundos de la canción.
 const MUSICA = "musica.mp3";
-const INICIO_MUSICA = 114.83; // segundos
+const INICIO_MUSICA = 0; // segundos
 const hayMusica = () => getStaticFiles().some((f) => f.name === MUSICA);
 
 export const Invitacion: React.FC = () => {
