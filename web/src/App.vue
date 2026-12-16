@@ -62,7 +62,7 @@ onMounted(() => {
   <!-- Portada: sobre sellado con lacre -->
   <Transition name="portada">
     <div v-if="!abierto" class="portada" role="dialog" aria-label="Invitación cerrada">
-      <p class="filete portada__pre">Tienes una invitación</p>
+      <p class="filete portada__pre">Invitación especial</p>
       <span class="ornamento" aria-hidden="true"><i></i><b></b><i></i></span>
       <div class="sello" aria-hidden="true">
         <svg viewBox="0 0 120 120">
