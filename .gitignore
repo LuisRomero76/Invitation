@@ -25,3 +25,6 @@ tarjeta/*.png
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Caché local del CLI de Cloudflare
+.cloudflare/
