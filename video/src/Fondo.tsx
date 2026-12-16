@@ -20,7 +20,7 @@ const NODOS = [
 const PULSOS = [[1, 5], [5, 20], [2, 3], [0, 1], [4, 6], [8, 11], [11, 14], [9, 15], [14, 18], [10, 12], [13, 16], [7, 8]];
 
 // Fotogramas clave de la cámara (coinciden con el inicio de cada escena)
-export const CLAVES = [0, 150, 390, 564, 798, 996];
+export const CLAVES = [0, 150, 420, 608, 872, 1110];
 const ZOOM = [1.0, 1.05, 1.16, 1.24, 1.2, 1.04];
 const CX = [576, 576, 560, 720, 430, 576];
 const CY = [432, 440, 470, 520, 520, 450];

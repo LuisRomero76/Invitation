@@ -56,7 +56,7 @@ export const Apertura: React.FC<{ dur: number }> = ({ dur }) => {
     <AbsoluteFill>
       <Centro estilo={{ gap: 34 }}>
         <div style={{ opacity: textos }}>
-          <Filete texto="Tienes una invitación" f={f} ini={40} />
+          <Filete texto="Invitación especial" f={f} ini={40} />
         </div>
         <div style={{ position: "relative", width: tam, height: tam }}>
           {/* onda del golpe */}

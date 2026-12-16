@@ -9,12 +9,12 @@ import { FIJO } from "./util";
 // Cada escena entra un poco antes de que termine la anterior (se funden)
 export const ESCENAS = {
   apertura: { de: 0, dur: 165 },
-  nombre: { de: 150, dur: 240 },
-  fecha: { de: 378, dur: 186 },
-  programa: { de: 552, dur: 246 },
-  cierre: { de: 786, dur: 210 },
+  nombre: { de: 150, dur: 270 },
+  fecha: { de: 408, dur: 200 },
+  programa: { de: 596, dur: 276 },
+  cierre: { de: 860, dur: 250 },
 };
-export const DURACION = ESCENAS.cierre.de + ESCENAS.cierre.dur; // 996 = 33,2 s
+export const DURACION = ESCENAS.cierre.de + ESCENAS.cierre.dur; // 1110 fotogramas = 37 s exactos
 
 const CONFETI: Estallido[] = [
   { f: 121, x: 540, y: 560, n: 130, fuerza: 1.1, semilla: "sello" },
