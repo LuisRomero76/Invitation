@@ -10,7 +10,7 @@ export const DATOS = {
   mes: "Diciembre",
   anio: "2026",
   acto: {
-    hora: "", // vacío = "Hora por confirmar"
+    hora: "08:30", // vacío = "Hora por confirmar"
     lugar: "Facultad de Ciencias y Tecnología",
   },
   recepcion: {

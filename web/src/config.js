@@ -15,11 +15,11 @@ export const INVITACION = {
   },
 
   acto: {
-    // Cuando confirmes la hora: pon la hora en "fecha" (p. ej. "2026-12-18T10:00:00-04:00")
-    // y escríbela en "hora" (p. ej. "10:00"). Mientras "hora" esté vacía se muestra "Hora por confirmar".
-    fecha: "2026-12-18T00:00:00-04:00",
+    // La hora va en "fecha" (con zona -04:00) y escrita en "hora".
+    // Si "hora" queda vacía se muestra "Hora por confirmar".
+    fecha: "2026-12-18T08:30:00-04:00",
     fechaTexto: "Viernes 18 de diciembre de 2026",
-    hora: "",
+    hora: "08:30",
     lugar: "Facultad de Ciencias y Tecnología",
     direccion: "Universidad San Francisco Xavier de Chuquisaca",
     mapsUrl: "https://maps.app.goo.gl/4SvvYahMZ6Sh8giE7",
@@ -38,7 +38,7 @@ export const INVITACION = {
   },
 
   mensaje:
-    "Terminé la carrera de Ingeniería de Sistemas y quiero celebrarlo con las personas que me acompañaron durante estos años. Te invito a mi Acto de Colación en la Facultad de Ciencias y Tecnología. Al terminar, te espero en mi domicilio para cenar, brindar y pasar un buen rato juntos. Me dará mucho gusto contar contigo.",
+    "Terminé la carrera de Ingeniería de Sistemas y quiero celebrarlo con las personas que me acompañaron durante estos años. Te invito a mi Acto de Colación en la Facultad de Ciencias y Tecnología. Por la noche, te espero en mi domicilio para cenar, brindar y pasar un buen rato juntos. Me dará mucho gusto contar contigo.",
 
   frase: {
     texto: "El éxito es la suma de pequeños esfuerzos repetidos día tras día.",
