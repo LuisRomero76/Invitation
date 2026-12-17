@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Hoja interior de la invitación impresa (14 × 19 cm)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
+<style>
+  /* Hoja para imprimir: 14 × 19 cm a 300 ppp = 1654 × 2244 px. Se exporta con exportar-hoja.ps1 */
+  :root { --azul: #1D4C9C; --azul-oscuro: #12346F; --tinta: #1B3466; --oro: #C49A3C; --oro-claro: #E7C873; --oro-texto: #94701F; }
+  @page { size: 14cm 19cm; margin: 0; }
+  html, body { margin: 0; background: #fff; }
+  * { box-sizing: border-box; }
+  p { margin: 0; }
+  .hoja { position: relative; width: 1654px; height: 2244px; overflow: hidden; color: var(--tinta);
+    background: radial-gradient(120% 80% at 70% 40%, #FFFFFF 55%, #F3F6FB 100%); }
+  @media print { .hoja { zoom: 0.31990; } }
+
+  .capa { position: absolute; inset: 0; }
+
+  /* Columna de texto: a la derecha, fuera de la solapa del sobre */
+  .texto { position: absolute; top: 128px; left: 640px; width: 940px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .titulo { font: 800 74px/1.05 "Cinzel", serif; letter-spacing: .04em; color: var(--azul-oscuro); }
+  .anio { display: flex; align-items: center; gap: 26px; margin-top: 14px; font: 700 54px "Cinzel", serif; color: var(--oro-texto); }
+  .anio::before, .anio::after { content: ""; width: 210px; height: 4px; background: linear-gradient(90deg, transparent, var(--oro)); }
+  .anio::after { background: linear-gradient(270deg, transparent, var(--oro)); }
+
+  .mensaje { margin-top: 44px; font: 500 44px/1.36 "Cormorant Garamond", serif; color: var(--tinta); }
+  .rotulo { margin-top: 40px; font: 700 40px "Cinzel", serif; letter-spacing: .08em; color: var(--azul-oscuro); }
+  .padres { margin-top: 6px; font: 400 86px/1.12 "Great Vibes", cursive; color: var(--azul); }
+  .saludo { margin-top: 28px; font: 600 40px/1.38 "Cormorant Garamond", serif; color: var(--tinta); }
+  .graduado { margin-top: 14px; font: 400 98px/1.15 "Great Vibes", cursive; color: var(--azul); white-space: nowrap; }
+  .carrera { margin-top: 10px; padding: 12px 44px; border-radius: 999px; border: 3px solid var(--oro);
+    font: 700 34px "Cinzel", serif; letter-spacing: .1em; color: var(--azul-oscuro); }
+  .uni { margin-top: 14px; font: italic 600 36px "Cormorant Garamond", serif; color: var(--tinta); }
+
+  /* Fecha, lugar y hora */
+  .datos { display: grid; grid-template-columns: 1fr 1px 1.15fr 1px .8fr; align-items: start; gap: 0 26px; width: 100%; margin-top: 54px; }
+  .datos .linea { align-self: stretch; background: linear-gradient(180deg, transparent, var(--oro), transparent); }
+  .dato { display: flex; flex-direction: column; align-items: center; }
+  .dato svg { width: 84px; height: 84px; }
+  .dato .et { margin-top: 12px; font: 700 28px "Cinzel", serif; letter-spacing: .1em; color: var(--oro-texto); }
+  .dato .val { margin-top: 6px; font: 700 38px/1.22 "Cormorant Garamond", serif; color: var(--azul-oscuro); }
+  .dato .val.grande { font: 700 64px/1 "Cinzel", serif; margin-top: 8px; }
+
+  /* Recepción con QR */
+  .recepcion { display: flex; align-items: center; gap: 34px; width: 100%; margin-top: 52px; padding: 26px 34px 26px 26px; text-align: left;
+    border: 3px solid var(--oro); border-radius: 26px; background: #FFFFFF; box-shadow: 0 6px 24px rgba(18,52,111,.12); }
+  .recepcion img { width: 264px; height: 264px; flex: none; display: block; }
+  .recepcion .et { font: 700 30px "Cinzel", serif; letter-spacing: .1em; color: var(--oro-texto); }
+  .recepcion .txt { margin-top: 6px; font: 600 38px/1.3 "Cormorant Garamond", serif; color: var(--tinta); }
+  .recepcion .txt b { color: var(--azul-oscuro); }
+  .recepcion .dir { margin-top: 8px; font: italic 600 32px/1.3 "Cormorant Garamond", serif; color: var(--tinta); opacity: .85; }
+
+  /* Cinta final */
+  .cinta { position: absolute; left: 720px; top: 2026px; width: 780px; height: 128px; }
+</style>
+</head>
+<body>
+<div class="hoja">
+  <svg class="capa" id="fondo" width="1654" height="2244" viewBox="0 0 1654 2244"></svg>
+
+  <div class="texto">
+    <p class="titulo">Acto de Colación</p>
+    <p class="anio">2026</p>
+
+    <p class="mensaje">Hoy culmina una etapa muy importante de mi vida, que logré gracias a Dios y al apoyo incondicional de mi familia. Me encantaría compartir contigo este momento tan especial y celebrar juntos este logro.</p>
+
+    <p class="rotulo">Mis padres</p>
+    <p class="padres">Germán Romero<br />Isabel Taboada</p>
+    <p class="saludo">saludan a usted muy atentamente y tienen el agrado de invitarle al Acto de Colación de su querido hijo:</p>
+    <p class="graduado">Luis F. Romero Taboada</p>
+    <p class="carrera">Ingeniería de Sistemas</p>
+    <p class="uni">Universidad San Francisco Xavier de Chuquisaca</p>
+
+    <div class="datos">
+      <div class="dato">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#1D4C9C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="9" width="36" height="33" rx="4" /><path d="M6 18h36M15 5v8M33 5v8" />
+          <g fill="#1D4C9C" stroke="none"><circle cx="15" cy="26" r="2"/><circle cx="24" cy="26" r="2"/><circle cx="33" cy="26" r="2"/><circle cx="15" cy="34" r="2"/><circle cx="24" cy="34" r="2"/><circle cx="33" cy="34" r="2"/></g>
+        </svg>
+        <p class="et">Fecha</p>
+        <p class="val">Viernes 18 de<br />diciembre de 2026</p>
+      </div>
+      <span class="linea"></span>
+      <div class="dato">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#1D4C9C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M24 44s14-13.2 14-24a14 14 0 0 0-28 0c0 10.8 14 24 14 24z" /><circle cx="24" cy="20" r="5" />
+        </svg>
+        <p class="et">Lugar</p>
+        <p class="val">Facultad de Ciencias<br />y Tecnología</p>
+      </div>
+      <span class="linea"></span>
+      <div class="dato">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#1D4C9C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="24" cy="24" r="19" /><path d="M24 13v11l7 5" />
+        </svg>
+        <p class="et">Hora</p>
+        <p class="val grande">08:30</p>
+      </div>
+    </div>
+
+    <div class="recepcion">
+      <img src="qr-recepcion-impresion.svg" alt="Código QR con la ubicación de la recepción" />
+      <div>
+        <p class="et">Recepción · 19:00</p>
+        <p class="txt">Posteriormente, le invitamos a la <b>recepción</b> que se realizará en nuestro domicilio.</p>
+        <p class="dir">Av. Circunvalación, barrio Bartolina Sisa, a 3 cuadras del Hospital Poconas. Escanee el código para ver la ubicación.</p>
+      </div>
+    </div>
+  </div>
+
+  <svg class="cinta" viewBox="0 0 780 128">
+    <defs>
+      <linearGradient id="oroC" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E7C873"/><stop offset=".55" stop-color="#C49A3C"/><stop offset="1" stop-color="#9C7424"/></linearGradient>
+      <linearGradient id="azulC" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2A60B8"/><stop offset="1" stop-color="#16397A"/></linearGradient>
+    </defs>
+    <path d="M10 40 H120 V118 H10 L48 79 Z" fill="url(#oroC)" />
+    <path d="M770 40 H660 V118 H770 L732 79 Z" fill="url(#oroC)" />
+    <path d="M90 118 L120 100 V118 Z M690 118 L660 100 V118 Z" fill="#8A6620" />
+    <rect x="90" y="14" width="600" height="86" rx="6" fill="url(#azulC)" stroke="url(#oroC)" stroke-width="5" />
+    <text x="390" y="74" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="50" letter-spacing="3" fill="#FFFFFF">¡TE ESPERAMOS!</text>
+  </svg>
+</div>
+
+<script>
+  const svg = document.getElementById("fondo");
+  const W = 1654, H = 2244;
+  let s = 11;
+  const r = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+  const p = [];
+  p.push(`<defs>
+    <linearGradient id="oro" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F0D58A"/><stop offset=".5" stop-color="#C49A3C"/><stop offset="1" stop-color="#9C7424"/></linearGradient>
+    <linearGradient id="azul" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2A60B8"/><stop offset="1" stop-color="#12346F"/></linearGradient>
+    <linearGradient id="papel" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#ECEFF4"/><stop offset="1" stop-color="#C9D0DC"/></linearGradient>
+    <linearGradient id="gorro" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3A3F4B"/><stop offset="1" stop-color="#15171C"/></linearGradient>
+  </defs>`);
+
+  // Esquina superior izquierda: franjas azules con filo dorado
+  p.push(`<path d="M0 0 H700 L0 640 Z" fill="url(#azul)"/>`);
+  p.push(`<path d="M0 0 H520 L0 476 Z" fill="#12346F" opacity=".55"/>`);
+  p.push(`<path d="M745 0 L0 682" stroke="url(#oro)" stroke-width="10"/>`);
+  p.push(`<path d="M800 0 L0 732" stroke="#2A60B8" stroke-width="4" opacity=".5"/>`);
+  // Esquina inferior derecha
+  p.push(`<path d="M${W} ${H - 760} V${H} H${W - 880} Z" fill="url(#azul)"/>`);
+  p.push(`<path d="M${W} ${H - 560} V${H} H${W - 640} Z" fill="#12346F" opacity=".55"/>`);
+  p.push(`<path d="M${W} ${H - 808} L${W - 932} ${H}" stroke="url(#oro)" stroke-width="10"/>`);
+  // Esquina inferior izquierda, más pequeña
+  p.push(`<path d="M0 ${H - 430} L470 ${H} H0 Z" fill="url(#azul)"/>`);
+  p.push(`<path d="M0 ${H - 476} L508 ${H}" stroke="url(#oro)" stroke-width="8"/>`);
+
+  // Birrete (sobre la esquina azul)
+  p.push(`<g transform="translate(330 560) rotate(-12)">
+    <path d="M-150 30 Q-150 110 0 128 Q150 110 150 30 L150 -10 L-150 -10 Z" fill="url(#gorro)"/>
+    <path d="M-150 30 Q-150 62 0 74 Q150 62 150 30" fill="none" stroke="url(#oro)" stroke-width="16"/>
+    <path d="M0 -150 L290 -40 L0 70 L-290 -40 Z" fill="#23262E"/>
+    <path d="M0 -150 L290 -40 L0 70 L-290 -40 Z" fill="none" stroke="#3E4350" stroke-width="5"/>
+    <circle cx="0" cy="-40" r="13" fill="url(#oro)"/>
+    <path d="M0 -40 Q120 -20 210 -14 L222 120" fill="none" stroke="url(#oro)" stroke-width="7"/>
+    <path d="M206 118 h32 l10 90 h-52 z" fill="url(#oro)"/>
+    <path d="M210 208 v26 M218 208 v30 M226 208 v28 M234 208 v32 M242 208 v24" stroke="#B58A30" stroke-width="4"/>
+  </g>`);
+
+  // Laurel con el año, en el centro de la columna izquierda (dos ramas que suben por los lados)
+  const cx = 310, cy = 1200, R = 200;
+  const hojas = [];
+  const rama = (desde, paso, sentido) => {
+    for (let i = 0; i < 12; i++) {
+      const t = (desde + i * paso) * Math.PI / 180;
+      const x = cx + R * Math.cos(t), y = cy + R * Math.sin(t);
+      const tang = desde + i * paso + sentido * 90;
+      const tam = 1 - i * 0.035;
+      for (const lado of [-38, 38]) {
+        hojas.push(`<ellipse cx="0" cy="0" rx="${(30 * tam).toFixed(1)}" ry="${(11 * tam).toFixed(1)}" fill="url(#oro)" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tang + lado}) translate(${(28 * tam).toFixed(1)} 0)"/>`);
+      }
+    }
+    const t0 = desde * Math.PI / 180, t1 = (desde + 11 * paso) * Math.PI / 180;
+    hojas.push(`<path d="M${(cx + R * Math.cos(t0)).toFixed(1)} ${(cy + R * Math.sin(t0)).toFixed(1)} A${R} ${R} 0 0 ${sentido > 0 ? 1 : 0} ${(cx + R * Math.cos(t1)).toFixed(1)} ${(cy + R * Math.sin(t1)).toFixed(1)}" fill="none" stroke="#B58A30" stroke-width="5"/>`);
+  };
+  rama(100, 13, 1);   // izquierda: de abajo hacia arriba
+  rama(80, -13, -1);  // derecha
+  p.push(`<g>${hojas.join("")}</g>`);
+  p.push(`<text x="${cx}" y="${cy - 34}" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="36" letter-spacing="5" fill="#1D4C9C">PROMOCIÓN</text>`);
+  p.push(`<text x="${cx}" y="${cy + 62}" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="100" fill="#12346F">2026</text>`);
+
+  // Diploma enrollado con lazo azul (abajo a la izquierda)
+  p.push(`<g transform="translate(300 1830) rotate(-24)">
+    <rect x="-270" y="-56" width="540" height="112" rx="10" fill="url(#papel)" stroke="#B9C2D0" stroke-width="3"/>
+    <ellipse cx="270" cy="0" rx="26" ry="56" fill="#F7F8FB" stroke="#B9C2D0" stroke-width="3"/>
+    <ellipse cx="270" cy="0" rx="11" ry="26" fill="none" stroke="#C9D0DC" stroke-width="3"/>
+    <rect x="-38" y="-58" width="40" height="116" fill="url(#azul)"/>
+    <path d="M-18 -10 C-120 -120 -150 -20 -60 10 Z" fill="url(#azul)"/>
+    <path d="M-18 -10 C 90 -120 120 -20 24 10 Z" fill="url(#azul)"/>
+    <path d="M-30 10 L-110 150 L-80 140 L-66 172 L-4 20 Z" fill="#1D4C9C"/>
+    <path d="M-4 12 L60 160 L72 128 L102 140 L18 6 Z" fill="#12346F"/>
+    <circle cx="-18" cy="-2" r="22" fill="#2A60B8" stroke="url(#oro)" stroke-width="4"/>
+  </g>`);
+
+  // Confeti dorado y azul, solo en los márgenes y la columna izquierda
+  for (let i = 0; i < 90; i++) {
+    let x, y;
+    const zona = r();
+    if (zona < 0.55) { x = 40 + r() * 560; y = 40 + r() * (H - 80); if (Math.hypot(x - 310, y - 1200) < 260) continue; }
+    else if (zona < 0.8) { x = 600 + r() * 1000; y = 30 + r() * 90; }
+    else { x = 1590 + r() * 50; y = 120 + r() * 1300; }
+    const w = 10 + r() * 16, h = 18 + r() * 26, g = r() * 360;
+    const col = r() < 0.62 ? "url(#oro)" : (r() < 0.5 ? "#2A60B8" : "#7FA3DB");
+    p.push(`<rect x="${(x - w / 2).toFixed(1)}" y="${(y - h / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${col}" opacity="${(0.55 + r() * 0.4).toFixed(2)}" transform="rotate(${g.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`);
+  }
+  // Filete dorado interior
+  p.push(`<rect x="34" y="34" width="${W - 68}" height="${H - 68}" rx="18" fill="none" stroke="url(#oro)" stroke-width="5" opacity=".9"/>`);
+  svg.innerHTML = p.join("");
+</script>
+</body>
+</html>
